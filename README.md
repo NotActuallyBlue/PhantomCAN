@@ -11,7 +11,7 @@ screen, and connects to your phone over Bluetooth.
 
 * **Log and tune with Simos.app.** A fast Bluetooth link for Simos.app: live ECU and transmission
   logging, ECU info and flashing.
-* **Log with PhantomLog.** The free PhantomLog app for Android logs the engine and transmission (mode 22 or HSL), shows live gauges,
+* **Log with PhantomLOG.** The free PhantomLOG app for Android logs the engine and transmission (mode 22 or HSL), shows live gauges,
   and lets you look through, analyze and compare your logs on the phone. It only reads: flashing and tuning stay with Simos.app.
   Download it from [its page](https://github.com/NotActuallyBlue/PhantomLog/releases/latest).
 * **Feed an in-car digital dash.** In Simos mode, while no phone app is connected, the dongle sends live readings to the PhantomDASH display over an encrypted radio link; when an app connects the dash pauses and shows **APP CONNECTED**, and it carries on when the app disconnects (the dash is a separate product).
@@ -27,15 +27,17 @@ screen, and connects to your phone over Bluetooth.
 
 ## What the screen shows
 
-The dongle starts on its **home screen**: one word for what it is doing (**READY**, **CONNECTED**, **LOGGING** or **LOCKED**), a line saying what to do next, and whether the car, your app and the PhantomDASH are there. Tap **BOOT** for the detailed pages (status, bus monitor, firmware and memory), and once more to come back.
+The dongle starts on its **home screen**: one word for what it's doing (**Ready**, **Connected**, **Logging**, **Locked** or **No car**), a line or two saying what to do next, and whether the car, your app and the PhantomDASH are there. Tap **BOOT** for the **Details** page (is the ECU and TCU answering, is the dash live, the firmware date) and tap again to come back.
 
-![The dongle's screens: the home screen, the status page with the dash row, bus traffic, firmware and memory, pairing the dash, the Pair dash prompt, Wi-Fi update and About](img/screens.png)
+When the screen wants a button, a small arrow at the bottom edge points at it: **BOOT is the left button, KEY the right one.**
+
+![The dongle's screens: home (ready, connected, locked), details, connecting an app, the hold menu, pairing the dash, update and help](img/screens.png)
 
 ## What you need
 
 * A VAG car (Volkswagen, Audi, SEAT, Skoda) with a standard OBD-II port that uses **CAN at 500 kbit/s**, and that is logged with mode 22. The dongle itself does not care which model it is: what you can log and flash is decided by the app, and **Simos.app** provides the list of supported cars and control units.
 * For Simos mode: **Simos.app**, a separate product you get from its own developer, for logging and flashing. Its developer can tell you which phones and computers it runs on.
-* Or, for logging only: **PhantomLog**, the free app for Android phones ([download](https://github.com/NotActuallyBlue/PhantomLog/releases/latest)).
+* Or, for logging only: **PhantomLOG**, the free app for Android phones ([download](https://github.com/NotActuallyBlue/PhantomLog/releases/latest)).
 
 Not supported: CAN FD and DoIP (found on the newest cars), K-line, and older cars that use the TP 2.0 protocol.
 
@@ -44,17 +46,19 @@ Not supported: CAN FD and DoIP (found on the newest cars), K-line, and older car
 1. **Plug the dongle into the OBD-II port,** usually under the dashboard on the driver's side. It starts as soon as it has power.
 2. **Turn the ignition on** so the dash lights up. For flashing, use ignition on with the engine off. Some cars need a few seconds after the dash
    lights up before the OBD port wakes.
-3. **Wait for the start-up animation (about 3 seconds).** Out of the box the dongle is in Simos mode. The screen then shows **PAIRING MODE** with a **one-minute countdown** and the Bluetooth name, **BLE_TO_ISOTP20**.
-4. **Open Simos.app (or PhantomLog: Find my dongle) and connect to that name while the countdown runs.** The dongle does not need pairing in your phone's Bluetooth settings; choose it in the app's own device list. If the minute runs out first, the screen says **LOCKED** and the dongle disappears from the app's list: **hold KEY for 2 seconds** to open it for another minute.
-5. **Check the screen.** When it works, the header says **CONNECTED** and the **CAN** row shows green **OK**.
+3. **Wait for the start-up animation (about 3 seconds).** The screen then says **Connect your app** with a **one-minute countdown** and the Bluetooth name, **BLE_TO_ISOTP20**.
+4. **Open PhantomLOG (Find my dongle) or Simos.app and connect while the countdown runs.** There's no pairing in your phone's Bluetooth settings; pick it in the app. If the minute runs out first, the screen says **Locked** and the dongle disappears from the app's list: **hold KEY for 2 seconds** to open it for another minute.
+5. **Check the screen.** When it works, it says **Connected** in green.
 
 To see what the buttons do, see [Choosing a mode](#choosing-a-mode). If you just let go of the button when you see the screen you want, you will not need the timings.
 
 Do not connect the dongle to a computer over USB while it is plugged into a car. USB is for bench use only.
 
-**The two buttons** are **BOOT** and **KEY**. BOOT opens the menu (pair the dash, demo mode, Wi-Fi update) and pages the screen; KEY reopens Bluetooth (2 seconds) and shows the About screen (5 seconds).
+**The two buttons:** **BOOT** (left) and **KEY** (right). Tap BOOT for the Details page; hold it for the menu (pair the dash, update, demo mode). Hold KEY for 2 seconds to let an app connect, or 5 seconds for the Help screen.
 
-**Reading the status page** (tap BOOT once from the home screen):
+**Support pages.** If I ask you for them when you report a problem: tap **BOOT five times quickly**. Three pages titled **Support** show the link, the bus and the firmware; tap on past the last one to get back home.
+
+**Reading the first Support page:**
 
 | Row | What it means |
 |---|---|
@@ -74,24 +78,23 @@ release when you see what you want. The times below are only a guide.
 
 | Hold BOOT for | The screen offers | What happens |
 |---|---|---|
-| a quick tap | next page | cycles the home screen and the status, bus monitor and firmware info pages |
-| about 3.5 to 6.5 seconds | **Pair dash** | opens a pairing window for the PhantomDASH, no restart (see [The PhantomDASH](#the-phantomdash)) |
-| about 6.5 to 8 seconds (about 7 is safe) | **Bench sim** | demo mode, no car needed (see below) |
-| about 8 to 9.5 seconds | **Wi-Fi update** | firmware update mode |
-| 9.5 seconds or more | **Cancel** | restarts in the same mode |
+| a quick tap | | switches between the home screen and the Details page (five quick taps: the Support pages) |
+| about 3.5 to 6.5 seconds | **Let go to Pair dash** | opens a pairing window for the PhantomDASH, no restart (see [The PhantomDASH](#the-phantomdash)) |
+| about 6.5 to 8 seconds | **Let go to Update** | firmware update mode |
+| about 8 to 9.5 seconds | **Let go for Demo mode** | no car needed (see below) |
+| 9.5 seconds or more | **Let go to Cancel** | restarts as it was |
 
-**Pairing Mode.** After the 3-second start-up animation the dongle shows a **PAIRING MODE** screen with a one-minute
+**Connect your app.** After the 3-second start-up animation the dongle shows **Connect your app** with a one-minute
 countdown and the Bluetooth name. Connect your app while it counts down. It goes away
 as soon as something connects, when the minute is up, or when you press any button. Bluetooth stops accepting new
-connections when the minute ends (the screen says **LOCKED**); **hold KEY for 2 seconds** to open it, and the Pairing Mode screen, for another minute.
+connections when the minute ends (the screen says **Locked**); **hold KEY for 2 seconds** to open it for another minute.
 Bluetooth has no password, so the screen shows only the name.
 
-**About screen.** Hold **KEY** for 5 seconds to show a QR code that opens this project's page on
-GitHub, along with the product name and firmware build. Any button closes it.
+**Help screen.** Hold **KEY** for 5 seconds to show a QR code that opens this page, along with the firmware date. Any button closes it.
 
-Bench sim and Wi-Fi update last for one session only: unplug the dongle and plug it back in to return to Simos mode.
+Demo mode and Update last for one session only: unplug the dongle and plug it back in to go back to normal.
 
-**Try it without a car.** Hold BOOT for about 7 seconds and release on **Bench sim**. The dongle then runs Simos mode against
+**Try it without a car.** Hold BOOT for about 8.5 seconds and let go on **Demo mode**. The dongle then runs against
 simulated control units (an engine, a transmission, a gateway and an ABS module), so you can try an
 app without a car. Nothing is sent on a car's CAN bus.
 
@@ -100,7 +103,7 @@ app without a car. Nothing is sent on a car's CAN bus.
 The dongle's normal mode. It appears over Bluetooth as **BLE_TO_ISOTP20**.
 
 1. Open Simos.app and choose the dongle in its Bluetooth device list.
-2. Connect. The screen shows **CONNECTED** with the connection details (link speed and ECU and transmission response times).
+2. Connect. The screen shows **Connected**; the Details page shows whether the ECU and TCU are answering.
 3. Use the app as normal: ECU info, logging and flashing.
 
 For flashing, keep the car in ignition on with the engine off, and make sure the car's battery and your phone or laptop are well
@@ -109,15 +112,15 @@ charged.
 Compatibility notes:
 
 * **Simos.app** works with both the engine control unit (ECU) and the transmission control unit (TCU).
-* **PhantomLog** logs the ECU and the TCU together, or the Haldex unit on its own.
+* **PhantomLOG** logs the ECU and the TCU together, or the Haldex unit on its own.
 
 ## The PhantomDASH
 
 For the PhantomDASH digital dash, a separate product. There is no separate mode for it: Simos mode serves the dash whenever no phone app is connected. The dongle only reads: it asks the car for the values the dash wants and sends the raw answers over an encrypted ESP-NOW radio link.
 
-* **Pairing, once:** disconnect any phone app, hold **BOOT** until the screen says **PAIR DASH** (about 4 seconds) and let go. Then start pairing on the dash's phone page. Both show the same six-digit code: if they match, confirm on the phone and press **KEY** on the dongle; if not, tap **BOOT**. There is nothing to type, and the keys are kept for next time. With no dash paired, the dongle does not start its radio link at all.
-* **Every day:** the dash shows live values as soon as the car is awake. The home screen's **Dash** line says **live** (and the **DASH** row on the status page **LIVE**, with the number of reads a second) while it is serving the dash.
-* **When you connect Simos.app or PhantomLog:** the dongle hands the car to the app at once. It switches its dash radio off completely (the app gets the dongle's full memory and attention), and the dash shows **APP CONNECTED**. About 2 seconds after the app disconnects the dash link comes back by itself.
+* **Pairing, once:** close any phone app, hold **BOOT** until the screen says **Let go to Pair dash** (about 4 seconds) and let go. Then tap **Pair** on the dash's phone page. Both show the same six-digit code: if they match, confirm on the phone and press **KEY** (right) on the dongle; if not, press **BOOT** (left). Arrows on the dongle's screen point at the two buttons. There's nothing to type, and the keys are kept for next time. With no dash paired, the dongle doesn't start its radio link at all.
+* **Every day:** the dash shows live values as soon as the car is awake. The home screen's **Dash** line says **live** while it's serving the dash.
+* **When you connect Simos.app or PhantomLOG:** the dongle hands the car to the app at once. It switches its dash radio off completely (the app gets the dongle's full memory and attention), and the dash shows **APP CONNECTED**. About 2 seconds after the app disconnects the dash link comes back by itself.
 * **Lists:** the dongle carries no value lists. The names, scalings and gauges live on the dash; the dongle only asks the car for the identifiers the dash subscribes to and passes the raw answers back. Mode 22 lists and HSL lists (the engine computer's high-speed logging, which needs a tune with the HSL patch) both work.
 
 ## Auto sleep
@@ -125,7 +128,7 @@ For the PhantomDASH digital dash, a separate product. There is no separate mode 
 The OBD-II port has power all the time, so to avoid draining the car's battery the dongle goes into a low-power sleep after **3 minutes**
 with no CAN traffic, no connected phone, app or paired dash, and no button presses. Driving the car, unlocking it, connecting an app or pressing BOOT wakes it. If something merely stirred the car's network and nothing
 connects, the dongle goes back to sleep after about 30 seconds instead of staying awake for the full 3 minutes. It does
-not sleep while connected over USB, or in Bench sim or Wi-Fi update modes.
+not sleep while connected over USB, or in Demo mode or Update.
 
 A phone that stays connected keeps the dongle awake, even with the app in the background: close the app (or turn off the phone's Bluetooth) when you are done.
 
@@ -137,8 +140,12 @@ Sleep lowers the dongle's power use but does not turn it off completely. Idle wi
 
 You can update over Wi-Fi without any cable.
 
-1. On your phone, download `phantomcan-dongle.bin` from the newest [release](../../releases) first (hold **KEY** for 5 seconds on the dongle for the About screen's QR code that opens this page). The dongle's network has no internet.
-2. Hold BOOT for about 8 to 9.5 seconds and release on **Wi-Fi update**.
+**The easy way, with PhantomLOG:** in the app, tap the dongle's **⋮** menu (or **Update PhantomCAN** before connecting), then **Check for updates**. It downloads the update over your normal internet. Then hold **BOOT** on the dongle until it says **Let go to Update**, let go, and tap **Scan QR & install firmware** in the app. The app joins the dongle's Wi-Fi and sends the update by itself.
+
+**Without the app:**
+
+1. On your phone, download `phantomcan-dongle.bin` from the newest [release](../../releases) first (hold **KEY** for 5 seconds on the dongle for the Help screen's QR code that opens this page). The dongle's network has no internet.
+2. Hold BOOT for about 7 seconds and let go on **Update**.
 3. Scan the QR code on the dongle's screen with the phone's camera to join its Wi-Fi, or join by hand: the network shown (**PhantomCAN-** followed by four characters that tell dongles
    apart) and enter the password shown there. The password is new every time.
 4. Open `http://192.168.4.1` in a browser (if the phone says "connected without internet", tap the network's **Manage router** or similar link), tap **Choose the update file** and pick `phantomcan-dongle.bin`. The upload starts at once. Compare the file's SHA-256 with the `SHA256SUMS` file in the
@@ -151,7 +158,7 @@ You can update over Wi-Fi without any cable.
 If something did not work, the dongle's log shows what happened. It keeps its last 24 starts (each drive, and each wake from sleep, is a start).
 
 1. Leave the dongle as it is after the problem (do not update it first).
-2. Start **Wi-Fi update** and join its Wi-Fi as in steps 2 and 3 of [Updating the firmware](#updating-the-firmware).
+2. Start **Update** and join its Wi-Fi as in steps 2 and 3 of [Updating the firmware](#updating-the-firmware).
 3. Open `http://192.168.4.1` and tap **Download the log**. The phone saves `phantomcan-log.txt`.
 4. Open a new issue under this page's **Issues** tab, attach the file and say what you did, what happened and roughly when. Wi-Fi passwords in the log are replaced by stars.
 
@@ -162,9 +169,10 @@ The dongle restarts by itself after 10 minutes if no update is sent, or unplug i
 | Problem | Try this |
 |---|---|
 | The page at 192.168.4.1 does not open | Turn off mobile data while you are on the dongle's Wi-Fi, and type the address in full with `http://` (not `https://`). |
-| The dongle does not show in the app | If the screen says **LOCKED**, hold **KEY** for 2 seconds to open Bluetooth for another minute. Also make sure no other phone is connected to it, or unplug it and plug it back in, then look for **BLE_TO_ISOTP20**. |
-| Nothing answers, or the screen says BUS SILENT | Turn the ignition on and wait a few seconds. Some cars need the engine running before the OBD port wakes. |
-| The app connects but nothing logs | Check the screen says **CONNECTED** and the **CAN** row is green. Make sure the ignition is on. If **ISO-TP ERR** climbs fast, unplug the dongle, plug it back in and reconnect. |
+| The dongle doesn't show in the app | If the screen says **Locked**, hold **KEY** for 2 seconds to open Bluetooth for another minute. Also make sure no other phone is connected to it, or unplug it and plug it back in, then look for **BLE_TO_ISOTP20**. |
+| The screen says **Turn the ignition on**, or nothing answers | Turn the ignition on and wait a few seconds. Some cars need the engine running before the OBD port wakes. |
+| The screen says **No car** in red | The dongle can't hear the car's network. Unplug it and push it firmly into the port. |
+| The app connects but nothing logs | Check the screen says **Connected** and the Details page shows the ECU **answering**. Make sure the ignition is on. Unplug the dongle, plug it back in and reconnect. |
 | The screen is dark | It switches off after a while. Press BOOT to wake it. |
 | The dongle never goes to sleep, or the dash keeps showing **APP CONNECTED** | A phone app is still connected, often Simos.app left open in the background. Close it or turn off the phone's Bluetooth. |
 | The dongle does not respond after an update | Wait 30 seconds. If it is still unresponsive, unplug it and plug it back in; it starts the previous firmware if the new one failed. |
@@ -179,7 +187,7 @@ The dongle restarts by itself after 10 minutes if no update is sent, or unplug i
 | USB | USB-C, for bench use |
 | Display | 1.9 inch colour screen, 170 x 320 |
 | Controls | BOOT and KEY buttons |
-| Modes | Simos (which also feeds the PhantomDASH), plus Bench sim and Wi-Fi update |
+| Modes | Normal (Simos.app and PhantomLOG, and it feeds the PhantomDASH), plus Demo mode and Update |
 | Protocols | ISO-TP (ISO 15765-2), UDS (ISO 14229) |
 
 ## Safety and legal
@@ -189,7 +197,7 @@ The dongle restarts by itself after 10 minutes if no update is sent, or unplug i
 * **Do not connect USB to a computer while the dongle is in the car.**
 * The Bluetooth connection cannot have a password (the apps do not support one), so the dongle limits when it accepts connections. In
   Simos mode it takes new Bluetooth connections for **one minute** after it starts and after every button press, then stops
-  advertising and the screen shows **LOCKED**. Hold **KEY** for 2 seconds to open it for another minute. While the dongle is plugged into a computer over
+  advertising and the screen shows **Locked**. Hold **KEY** for 2 seconds to open it for another minute. While the dongle is plugged into a computer over
   USB (desk use), Bluetooth never locks. An app that is already connected is never cut
   off, and the minute starts again when it disconnects. The Wi-Fi update network uses a new password each time, shown on the dongle's screen. Unplug the
   dongle when you are not using it.
