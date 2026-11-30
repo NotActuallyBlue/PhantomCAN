@@ -3,6 +3,8 @@
 A pocket logging and tuning dongle for VAG cars. It plugs into the OBD-II port, shows what it is doing on its own
 screen, and connects to your phone over Bluetooth.
 
+<p align="center"><img src="img/in_car_dongle.jpg" width="420" alt="PhantomCAN plugged in under the dash of a Golf GTI at night, its screen showing the home page"></p>
+
 **Your dongle comes ready to use,** with its firmware installed. It does everything below out of the box.
 
 **Firmware updates** will appear in this page's [Releases](../../releases) section. Until the first one, the firmware your dongle came with is the newest. Each release will have the update file (`phantomcan-dongle.bin`, installed over Wi-Fi, see [Updating the firmware](#updating-the-firmware)), a full image (only needed to recover a dongle over USB) and a checksum file.
