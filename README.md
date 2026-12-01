@@ -14,11 +14,30 @@ your phone. It has its own little screen, so you always know what it's doing, an
 * **Set it and forget it.** It sleeps when the car is off, wakes when you get in, and updates itself over Wi-Fi.
 * **No guesswork.** The screen tells you what to do next, and arrows point at the button to press.
 
+## Why I built this
+
+I bought a big-name handheld tuner for my GTI: almost $800 of hardware, then another $400 to unlock a transmission that was never
+locked from the factory. It worked, but I had no idea what it changed or why, and every change cost more. These are expensive cars.
+Being told to spend $1,000+ on a tune and still not know what's in it didn't sit right with me.
+
+So I went looking for another way, and it was harder than it should be. The how-to was buried in old forum threads. Ready-made
+wireless dongles were hard to find: the original builds weren't being made anymore, what was left was resold at big markups or stuck
+on backorder, and few would ship to the US. A wired J2534 cable might work, but there was no guarantee, and it wasn't wireless. There
+was a do-it-yourself build out there, if you could find it, but that meant tracking down the parts, buying the tools, printing an
+enclosure and putting it all together yourself.
+
+That's when I decided: if I'm going to build my own tool anyway, I'm building *my* tool. New parts, good parts, sourced myself, and
+every one picked for a reason I understand. I spent three months learning how to tune before I built anything: what to change, and
+why the car reacts the way it does. Then I built the dongle I wished I could have bought, with a screen that tells you what it's
+doing, and shipped from the US. The dash and the app came after.
+
+Ghostwerks is just me. It's about owning your car: knowing what's in your tune and having the tools to see it for yourself.
+
 **It comes ready to use,** with its firmware installed. Firmware updates will show up in this page's [Releases](../../releases)
 (the update file `phantomcan-dongle.bin`, a full image for USB recovery, and a checksum file). Until the first one, what your dongle
 came with is the newest.
 
-**Contents:** [What you need](#what-you-need) · [Getting started](#getting-started) · [Choosing a mode](#choosing-a-mode) ·
+**Contents:** [Why I built this](#why-i-built-this) · [What you need](#what-you-need) · [Getting started](#getting-started) · [Choosing a mode](#choosing-a-mode) ·
 [Simos mode](#simos-mode) · [The PhantomDASH](#the-phantomdash) · [Sending a log](#sending-a-log) ·
 [Auto sleep](#auto-sleep) · [Updating the firmware](#updating-the-firmware) · [Troubleshooting](#troubleshooting) ·
 [Specifications](#specifications) · [Safety and legal](#safety-and-legal) ·
