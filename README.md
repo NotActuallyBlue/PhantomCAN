@@ -1,29 +1,28 @@
 # PhantomCAN
 
-A pocket logging and tuning dongle for VAG cars. It plugs into the OBD-II port, shows what it is doing on its own
-screen, and connects to your phone over Bluetooth.
+**A Bluetooth OBD-II dongle for VW and Audi cars on Simos ECUs.** Plug it in under the dash, open your app, and log or flash from
+your phone. It has its own little screen, so you always know what it's doing, and it feeds a PhantomDASH when you have one.
 
 <p align="center"><img src="img/in_car_dongle.jpg" width="420" alt="PhantomCAN plugged in under the dash of a Golf GTI at night, its screen showing the home page"></p>
 
-**Your dongle comes ready to use,** with its firmware installed. It does everything below out of the box.
+**Why you'd want one**
 
-**Firmware updates** will appear in this page's [Releases](../../releases) section. Until the first one, the firmware your dongle came with is the newest. Each release will have the update file (`phantomcan-dongle.bin`, installed over Wi-Fi, see [Updating the firmware](#updating-the-firmware)), a full image (only needed to recover a dongle over USB) and a checksum file.
+* **Log and flash with Simos.app** over a fast, stable Bluetooth link, for the ECU and the DSG.
+* **Log for free with [PhantomLOG](https://github.com/NotActuallyBlue/PhantomLog/releases/latest)** on Android: live gauges, a health check after
+  every pull, and all your logs on your phone. It only reads; flashing and tuning stay with Simos.app.
+* **Drives a PhantomDASH** with live data whenever no app is connected. When an app connects, the dash steps aside and picks back up after.
+* **Set it and forget it.** It sleeps when the car is off, wakes when you get in, and updates itself over Wi-Fi.
+* **No guesswork.** The screen tells you what to do next, and arrows point at the button to press.
 
-**What it does**
-
-* **Log and tune with Simos.app.** A fast Bluetooth link for Simos.app: live ECU and transmission
-  logging, ECU info and flashing.
-* **Log with PhantomLOG.** The free PhantomLOG app for Android logs the engine and transmission (mode 22 or HSL), shows live gauges,
-  and lets you look through, analyze and compare your logs on the phone. It only reads: flashing and tuning stay with Simos.app.
-  Download it from [its page](https://github.com/NotActuallyBlue/PhantomLog/releases/latest).
-* **Feed an in-car digital dash.** In Simos mode, while no phone app is connected, the dongle sends live readings to the PhantomDASH display over an encrypted radio link; when an app connects the dash pauses and shows **APP CONNECTED**, and it carries on when the app disconnects (the dash is a separate product).
-* **Sleep when the car is off,** and update its own firmware over Wi-Fi.
+**It comes ready to use,** with its firmware installed. Firmware updates will show up in this page's [Releases](../../releases)
+(the update file `phantomcan-dongle.bin`, a full image for USB recovery, and a checksum file). Until the first one, what your dongle
+came with is the newest.
 
 **Contents:** [What you need](#what-you-need) · [Getting started](#getting-started) · [Choosing a mode](#choosing-a-mode) ·
 [Simos mode](#simos-mode) · [The PhantomDASH](#the-phantomdash) · [Sending a log](#sending-a-log) ·
 [Auto sleep](#auto-sleep) · [Updating the firmware](#updating-the-firmware) · [Troubleshooting](#troubleshooting) ·
 [Specifications](#specifications) · [Safety and legal](#safety-and-legal) ·
-[Credits and licences](#credits-and-licences)
+[Credits and licenses](#credits-and-licenses)
 
 ---
 
@@ -187,7 +186,7 @@ The dongle restarts by itself after 10 minutes if no update is sent, or unplug i
 | Power | 12 V from the OBD-II port. About 75 mA with the screen on and 35 mA with it off, awake and idle; about 6 mA asleep |
 | Wireless | Bluetooth LE, a 2.4 GHz Wi-Fi access point (WPA2, update mode only) and an encrypted ESP-NOW link to the PhantomDASH |
 | USB | USB-C, for bench use |
-| Display | 1.9 inch colour screen, 170 x 320 |
+| Display | 1.9 inch color screen, 170 x 320 |
 | Controls | BOOT and KEY buttons |
 | Modes | Normal (Simos.app and PhantomLOG, and it feeds the PhantomDASH), plus Demo mode and Update |
 | Protocols | ISO-TP (ISO 15765-2), UDS (ISO 14229) |
@@ -208,19 +207,19 @@ The dongle restarts by itself after 10 minutes if no update is sent, or unplug i
 * Volkswagen, Audi, Golf, GTI, Bluetooth and the other names used here belong to their owners. This product is not affiliated with or
   endorsed by them. PhantomCAN and Ghostwerks are names of this product and its maker. Simos.app is a separate product by its own developer. PhantomCAN is built to be used with it; it is not made, sponsored, endorsed or supported by them.
 
-## Credits and licences
+## Credits and licenses
 
 PhantomCAN is made by Ghostwerks. The firmware is provided as ready-to-install files on the [Releases](../../releases) page, for use on PhantomCAN dongles.
 
-It is built on open-source work, used under the licences below, and the authors' notices are kept here as those licences require:
+It is built on open-source work, used under the licenses below, and the authors' notices are kept here as those licenses require:
 
 * The Bluetooth and ISO-TP bridge it grew from, [esp32-isotp-ble-bridge](https://github.com/bri3d/esp32-isotp-ble-bridge) by Brian Ledbetter (bri3d), and its
-  [fork](https://github.com/Switchleg1/esp32-isotp-ble-bridge) by Switchleg1 (MIT licence).
-* [isotp-c](https://github.com/lishen2/isotp-c) by Shen Li (MIT licence).
-* [QR Code generator library](https://www.nayuki.io/page/qr-code-generator-library) by Project Nayuki (MIT licence; its notice is kept at the top of `main/qrcodegen.c`), used for the Wi-Fi code on the update screen.
+  [fork](https://github.com/Switchleg1/esp32-isotp-ble-bridge) by Switchleg1 (MIT license).
+* [isotp-c](https://github.com/lishen2/isotp-c) by Shen Li (MIT license).
+* [QR Code generator library](https://www.nayuki.io/page/qr-code-generator-library) by Project Nayuki (MIT license; its notice is kept at the top of `main/qrcodegen.c`), used for the Wi-Fi code on the update screen.
 * [Fira Sans](https://github.com/mozilla/Fira) by Mozilla, Telefonica, Carrois Corporate and bBox Type (SIL Open Font License 1.1, notice below), used for all text on the screen.
-* [ESP-IDF](https://github.com/espressif/esp-idf) by Espressif Systems and the open-source components it includes, under their own licences
-  (mostly Apache 2.0, see [its licence page](https://github.com/espressif/esp-idf/blob/master/LICENSE)).
+* [ESP-IDF](https://github.com/espressif/esp-idf) by Espressif Systems and the open-source components it includes, under their own licenses
+  (mostly Apache 2.0, see [its license page](https://github.com/espressif/esp-idf/blob/master/LICENSE)).
 
 <details>
 <summary>MIT licence notices (esp32-isotp-ble-bridge and isotp-c)</summary>
