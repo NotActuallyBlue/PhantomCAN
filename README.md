@@ -11,7 +11,7 @@ your phone. It has its own little screen, so you always know what it's doing, an
 * **Log for free with [PhantomLOG](https://github.com/NotActuallyBlue/PhantomLog/releases/latest)** on Android: live gauges, a health check after
   every pull, and all your logs on your phone. It only reads; flashing and tuning stay with Simos.app.
 * **Drives a PhantomDASH** with live data whenever no app is connected. When an app connects, the dash steps aside and picks back up after.
-* **Set it and forget it.** It sleeps when the car is off, wakes when you get in, and updates itself over Wi-Fi.
+* **Set it and forget it.** It sleeps when the car is off and wakes when you get in. When there's an update, you can install it from your phone, no cable needed.
 * **No guesswork.** The screen tells you what to do next, and arrows point at the button to press.
 
 ## Why I built this
