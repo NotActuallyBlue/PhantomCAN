@@ -10,7 +10,7 @@ your phone. It has its own little screen, so you always know what it's doing, an
 * **Log and flash with Simos.app** over a fast, stable Bluetooth link, for the ECU and the DSG.
 * **Log for free with [PhantomLOG](https://github.com/NotActuallyBlue/PhantomLog/releases/latest)** on Android: live gauges, a health check after
   every pull, and all your logs on your phone. It only reads; flashing and tuning stay with Simos.app.
-* **Drives a PhantomDASH** with live data whenever no app is connected. When an app connects, the dash steps aside and picks back up after.
+* **Drives a PhantomDASH** with live data. It stays live while you log with PhantomLOG; for Simos.app and while flashing, the dash steps aside and picks back up after.
 * **Set it and forget it.** It sleeps when the car is off and wakes when you get in. When there's an update, you can install it from your phone, no cable needed.
 * **No guesswork.** The screen tells you what to do next, and arrows point at the button to press.
 
@@ -136,11 +136,12 @@ Compatibility notes:
 
 ## The PhantomDASH
 
-For the PhantomDASH digital dash, a separate product. There is no separate mode for it: Simos mode serves the dash whenever no phone app is connected. The dongle only reads: it asks the car for the values the dash wants and sends the raw answers over an encrypted ESP-NOW radio link.
+For the PhantomDASH digital dash, a separate product. There is no separate mode for it: Simos mode serves the dash whenever no phone app is connected, and also while PhantomLOG logs. The dongle only reads: it asks the car for the values the dash wants and sends the raw answers over an encrypted ESP-NOW radio link.
 
 * **Pairing, once:** close any phone app, hold **BOOT** until the screen says **Let go to Pair dash** (about 4 seconds) and let go. Then tap **Pair** on the dash's phone page. Both show the same six-digit code: if they match, confirm on the phone and press **KEY** (right) on the dongle; if not, press **BOOT** (left). Arrows on the dongle's screen point at the two buttons. There's nothing to type, and the keys are kept for next time. With no dash paired, the dongle doesn't start its radio link at all.
 * **Every day:** the dash shows live values as soon as the car is awake. The home screen's **Dash** line says **live** while it's serving the dash.
-* **When you connect Simos.app or PhantomLOG:** the dongle hands the car to the app at once. It switches its dash radio off completely (the app gets the dongle's full memory and attention), and the dash shows **APP CONNECTED**. About 2 seconds after the app disconnects the dash link comes back by itself.
+* **While PhantomLOG logs:** the dash stays live. The dongle fills it from the answers PhantomLOG is already getting, so it asks the car for nothing extra and your logging rate doesn't change. The dash and PhantomLOG need to read the car the same way (HSL or mode 22); if they don't, PhantomLOG tells you once how to match them.
+* **When you connect Simos.app, or start a flash:** the dongle hands the car to the app at once. It switches its dash radio off completely (the app gets the dongle's full memory and attention), and the dash shows **APP CONNECTED**. About 2 seconds after the app disconnects the dash link comes back by itself.
 * **Lists:** the dongle carries no value lists. The names, scalings and gauges live on the dash; the dongle only asks the car for the identifiers the dash subscribes to and passes the raw answers back. Mode 22 lists and HSL lists (the engine computer's high-speed logging, which needs a tune with the HSL patch) both work.
 
 ## Auto sleep
