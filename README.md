@@ -242,7 +242,7 @@ It is built on open-source work, used under the licenses below, and the authors'
   (mostly Apache 2.0, see [its license page](https://github.com/espressif/esp-idf/blob/master/LICENSE)).
 
 <details>
-<summary>MIT licence notices (esp32-isotp-ble-bridge and isotp-c)</summary>
+<summary>MIT license notices (esp32-isotp-ble-bridge and isotp-c)</summary>
 
 ```
 MIT License
