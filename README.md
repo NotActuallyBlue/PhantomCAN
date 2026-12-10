@@ -55,7 +55,7 @@ When the screen wants a button, a small arrow at the bottom edge points at it: *
 
 ## What you need
 
-* A VAG car (Volkswagen, Audi, SEAT, Skoda) with a standard OBD-II port that uses **CAN at 500 kbit/s**, and that is logged with mode 22. The dongle itself does not care which model it is: what you can log and flash is decided by the app, and **Simos.app** provides the list of supported cars and control units.
+* A VAG car (Volkswagen, Audi, SEAT, Skoda) with a standard OBD-II port that uses **CAN at 500 kbit/s**, and that is logged with Mode 22. The dongle itself does not care which model it is: what you can log and flash is decided by the app, and **Simos.app** provides the list of supported cars and control units.
 * For Simos mode: **Simos.app**, a separate product you get from its own developer, for logging and flashing. Its developer can tell you which phones and computers it runs on.
 * Or, for logging only: **PhantomLOG**, the free app for Android phones ([download](https://github.com/NotActuallyBlue/PhantomLog/releases/latest)).
 
@@ -67,7 +67,7 @@ Not supported: CAN FD and DoIP (found on the newest cars), K-line, and older car
 2. **Turn the ignition on** so the dash lights up. For flashing, use ignition on with the engine off. Some cars need a few seconds after the dash
    lights up before the OBD port wakes.
 3. **Wait for the start-up animation (about 3 seconds).** The screen then says **Connect your app** with a **one-minute countdown** and the Bluetooth name, **BLE_TO_ISOTP20**.
-4. **Open PhantomLOG (Find my dongle) or Simos.app and connect while the countdown runs.** There's no pairing in your phone's Bluetooth settings; pick it in the app. If the minute runs out first, the screen says **Locked** and the dongle disappears from the app's list: **hold KEY for 2 seconds** to open it for another minute.
+4. **Open PhantomLOG (Connect PhantomCAN) or Simos.app and connect while the countdown runs.** There's no pairing in your phone's Bluetooth settings; pick it in the app. If the minute runs out first, the screen says **Locked** and the dongle disappears from the app's list: **hold KEY for 2 seconds** to open it for another minute.
 5. **Check the screen.** When it works, it says **Connected** in green.
 
 To see what the buttons do, see [Choosing a mode](#choosing-a-mode). If you just let go of the button when you see the screen you want, you will not need the timings.
@@ -86,7 +86,7 @@ Do not connect the dongle to a computer over USB while it is plugged into a car.
 | **STREAM** | **ON** with a number means the app is logging and that many readings a second are being sent to it. |
 | **DASH** | The link to the PhantomDASH (see [The PhantomDASH](#the-phantomdash)). |
 | **CAN** | The car's bus. **OK** is healthy. **T** and **R** count transmit and receive errors on the bus; they should be at or near 0. |
-| **ECU, TCU** | How long the engine and transmission computers took to answer the last request, once they have been asked something. |
+| **ECU, TCU** | ECU and TCU response time for the last request. |
 | **ISO-TP ERR** | Replies that arrived damaged or late. A few over a long session is normal; a number climbing fast is worth telling me about. |
 | **HEAP, FLASH LOG** | Memory in use and the dongle's own log. Only useful when you send a log (see [Sending a log](#sending-a-log)). |
 | **RX, TX** | Frames received from and sent to the car. |
@@ -140,9 +140,9 @@ For the PhantomDASH digital dash, a separate product. There is no separate mode 
 
 * **Pairing, once:** close any phone app, hold **BOOT** until the screen says **Let go to Pair dash** (about 4 seconds) and let go. Then tap **Pair** on the dash's phone page. Both show the same six-digit code: if they match, confirm on the phone and press **KEY** (right) on the dongle; if not, press **BOOT** (left). Arrows on the dongle's screen point at the two buttons. There's nothing to type, and the keys are kept for next time. With no dash paired, the dongle doesn't start its radio link at all.
 * **Every day:** the dash shows live values as soon as the car is awake. The home screen's **Dash** line says **live** while it's serving the dash.
-* **While PhantomLOG logs:** the dash stays live. The dongle fills it from the answers PhantomLOG is already getting, so it asks the car for nothing extra and your logging rate doesn't change. The dash and PhantomLOG need to read the car the same way (HSL or mode 22); if they don't, PhantomLOG tells you once how to match them.
+* **While PhantomLOG logs:** the dash stays live. The dongle fills it from the answers PhantomLOG is already getting, so it asks the car for nothing extra and your logging rate doesn't change. The dash and PhantomLOG need to read the car the same way (HSL or Mode 22); if they don't, PhantomLOG tells you once how to match them.
 * **When you connect Simos.app, or start a flash:** the dongle hands the car to the app at once. It switches its dash radio off completely (the app gets the dongle's full memory and attention), and the dash shows **APP CONNECTED**. About 2 seconds after the app disconnects the dash link comes back by itself.
-* **Lists:** the dongle carries no value lists. The names, scalings and gauges live on the dash; the dongle only asks the car for the identifiers the dash subscribes to and passes the raw answers back. Mode 22 lists and HSL lists (the engine computer's high-speed logging, which needs a tune with the HSL patch) both work.
+* **Lists:** the dongle carries no value lists. The names, scalings and gauges live on the dash; the dongle only asks the car for the identifiers the dash subscribes to and passes the raw answers back. Mode 22 lists and HSL lists (high-speed ECU logging, which needs a tune with the HSL patch) both work.
 
 ## Auto sleep
 
@@ -153,7 +153,7 @@ not sleep while connected over USB, or in Demo mode or Update.
 
 A phone that stays connected keeps the dongle awake, even with the app in the background: close the app (or turn off the phone's Bluetooth) when you are done.
 
-**Fixed:** in one parked car the dongle used to stay awake for hours because the car's network kept sending a status frame after the dongle went to sleep. The firmware now holds the dongle's CAN transmit line quiet through sleep, and in that car it now goes to sleep and stays asleep.
+The dongle holds its CAN transmit line quiet during sleep so parked cars with background bus chatter don't wake it back up.
 
 Sleep lowers the dongle's power use but does not turn it off completely. Idle with no data and the screen off, it draws about **30 to 35 mA** while awake (the 3 minutes before sleep) and about **5 to 6 mA** asleep. That is roughly 0.14 Ah a day asleep, and about 0.8 Ah a day if it stays awake. It is safe to leave plugged in on a car you drive every day, even if it sits parked for a week; a week asleep uses about 1 Ah.
 
@@ -161,7 +161,7 @@ Sleep lowers the dongle's power use but does not turn it off completely. Idle wi
 
 You can update over Wi-Fi without any cable.
 
-**The easy way, with PhantomLOG:** in the app, tap the dongle's **⋮** menu (or **Update PhantomCAN** before connecting), then **Check for updates**. It downloads the update over your normal internet. Then hold **BOOT** on the dongle until it says **Let go to Update**, let go, and tap **Scan QR & install firmware** in the app. The app joins the dongle's Wi-Fi and sends the update by itself.
+**The easy way, with PhantomLOG:** in the app, open **Settings → PhantomCAN firmware** (or tap the **⋮** menu → **PhantomCAN firmware**), then **Check for updates**. It downloads over your normal internet connection. Hold **BOOT** on the dongle until the screen shows **Let go to Update**, release, and tap **Scan QR & install** in the app. The app joins the dongle's Wi-Fi and sends the update by itself.
 
 **Without the app:**
 
