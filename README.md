@@ -16,8 +16,8 @@ your phone. It has its own little screen, so you always know what it's doing, an
 
 ## Why I built this
 
-I bought a big-name handheld tuner for my GTI: almost $800 of hardware, then another $400 to unlock a transmission that was never
-locked from the factory. It worked, but I had no idea what it changed or why, and every change cost more. These are expensive cars.
+I bought a big-name handheld tuner for my GTI: almost $800 of hardware, plus another $400 just to add TCU tuning. It worked fine,
+but I had no idea what it changed or why, and every change cost more. These are expensive cars.
 Being told to spend $1,000+ on a tune and still not know what's in it didn't sit right with me.
 
 So I went looking for another way, and it was harder than it should be. The how-to was buried in old forum threads. Ready-made
